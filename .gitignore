@@ -1,0 +1,6 @@
+perf.*
+.vscode
+.idea
+.cache
+
+build

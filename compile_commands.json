@@ -1,0 +1,20 @@
+[
+  {
+    "arguments": [
+      "/usr/bin/g++",
+      "-c",
+      "-I.",
+      "-O3",
+      "-march=native",
+      "-funroll-loops",
+      "-flto",
+      "-std=c++23",
+      "-o",
+      "build/lcg",
+      "LCG.cpp"
+    ],
+    "directory": "/home/yyax/Projects/RNG Collection",
+    "file": "/home/yyax/Projects/RNG Collection/LCG.cpp",
+    "output": "/home/yyax/Projects/RNG Collection/build/lcg"
+  }
+]
