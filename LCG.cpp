@@ -1,5 +1,6 @@
 #include "LCG.h"
 #include "bench.h"
+#include "example.h"
 #include "stdout.h"
 #include <array>
 #include <cinttypes>
@@ -28,6 +29,8 @@ int usage(char *argv0) {
            "\n"
            "\t\t\tbench\t- Runs a throughput benchmark"
            "\n"
+           "\t\t\texample\t- Show two examples of the algorithm"
+           "\n"
            "\t<rng>:"
            "\n"
            "\t\t\tmul\t- Multiplicative LCG"
@@ -47,7 +50,7 @@ int main(int argc, char *argv[]) {
         return usage(argv[0]);
 
     std::string mode = argv[1];
-    if (mode != "stdout" && mode != "bench")
+    if (mode != "stdout" && mode != "bench" && mode != "example")
         return usage(argv[0]);
 
     std::string rng = argv[2];
@@ -61,6 +64,8 @@ int main(int argc, char *argv[]) {
         stdoutFiller::fill(func);
     } else if (mode == "bench") {
         Bench::bench((uint64_t)1 << 32, func);
+    } else if (mode == "example") {
+        example(func);
     }
 
     return 0;
