@@ -8,13 +8,21 @@ CXX_DEBUG := -g3 -Wall
 
 all: help
 
-lcg: ## Build the LCG Algorithm for PractRand Test
+lcg: ## Build the LCG Algorithm
 	mkdir -p build
 	$(CXX) $(CORE_I) $(CORE_SRC) $(CXX_FLAGS) LCG.cpp -o build/lcg
 
-lcg-debug: ## Build the debug version of LCG Algorithm for PractRand Test
+lcg-debug: ## Build the debug version of LCG Algorithm
 	mkdir -p build
-	$(CXX) $(CORE_I) $(CORE_SRC) $(CXX_DEBUG) LCG.cpp -o build/lcg
+	$(CXX) $(CORE_I) $(CORE_SRC) $(CXX_DEBUG) LCG.cpp -o build/lcg-debug
+
+ellen: ## Build the Ellen Algorithm
+	mkdir -p build
+	$(CXX) $(CORE_I) $(CORE_SRC) $(CXX_FLAGS) Ellen.cpp -o build/ellen
+
+ellen-debug: ## Build the debug version of Ellen Algorithm
+	mkdir -p build
+	$(CXX) $(CORE_I) $(CORE_SRC) $(CXX_DEBUG) Ellen.cpp -o build/ellen-debug
 
 help: ## Show this menu
 	@grep -E '^[a-z.A-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
