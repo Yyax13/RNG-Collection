@@ -2,12 +2,9 @@
 #include "bench.h"
 #include "example.h"
 #include "stdout.h"
-#include <array>
-#include <cinttypes>
 #include <cstdio>
 #include <string>
 #include <unistd.h>
-#include <vector>
 
 LCGInstance *LCGMul;
 LCGInstance *LCGMix;
@@ -40,8 +37,6 @@ int usage(char *argv0) {
 
     return 0;
 }
-
-#define u64_spec "%" PRIu64 ""
 
 int main(int argc, char *argv[]) {
     init();
